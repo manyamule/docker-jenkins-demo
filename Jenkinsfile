@@ -7,20 +7,22 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Fetching source code...'
+                checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Building application...'
+                bat 'npm install'
             }
         }
 
-        stage('Test') {
+        stage('Run Application Test') {
             steps {
-                echo 'Running tests...'
+                bat 'npm start'
             }
         }
 
     }
+
 }
